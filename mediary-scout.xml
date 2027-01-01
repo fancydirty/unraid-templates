@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>mediary-scout</Name>
+  <Repository>ghcr.io/fancydirty/mediary-scout:v2027.01.01</Repository>
+  <Registry>https://github.com/fancydirty/mediary-scout/pkgs/container/mediary-scout</Registry>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Project>https://mediaryscout.app/</Project>
+  <Support>https://github.com/fancydirty/mediary-scout/issues</Support>
+  <Overview>Mediary Scout (巡影) organizes movies and TV shows from your cloud drives into a personal media library. Browse titles, play videos and track your viewing progress in a web browser.</Overview>
+  <Requires>Prepare a dedicated database on an external PostgreSQL 16 server and generate a strong random worker secret before installation.</Requires>
+  <Category>MediaApp:Video MediaServer:Video</Category>
+  <WebUI>http://[IP]:[PORT:3000]</WebUI>
+  <Icon>https://raw.githubusercontent.com/fancydirty/mediary-scout/main/apps/desktop/build/icon.png</Icon>
+
+  <Config Name="WebUI Port" Target="3000" Default="3000" Mode="tcp" Description="Host port for the web interface. Keep this port on a trusted network." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="App Data" Target="/app/data" Default="/mnt/user/appdata/mediary-scout" Mode="rw" Description="Persistent application files. Back up the PostgreSQL database separately." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="PostgreSQL 16 URL" Target="MEDIA_TRACK_POSTGRES_URL" Default="" Mode="" Description="Enter the connection URL for your external PostgreSQL 16 database. Use postgres://USER:PASSWORD@HOST:5432/DATABASE with a host reachable from the container." Type="Variable" Display="always" Required="true" Mask="true"/>
+  <Config Name="Worker Secret" Target="MEDIA_TRACK_WORKER_SECRET" Default="" Mode="" Description="Generate a strong, unique random key with openssl rand -hex 32 to protect /api/workflows/* and paste the output here." Type="Variable" Display="always" Required="true" Mask="true"/>
+
+  <Config Name="Search Provider" Target="MEDIA_TRACK_SEARCH_PROVIDER" Default="tmdb" Mode="" Description="Provider for movie and TV metadata searches." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Workflow Adapter" Target="MEDIA_TRACK_WORKFLOW_ADAPTER" Default="connector" Mode="" Description="Adapter used to run media workflows." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Exa MCP" Target="MEDIA_TRACK_EXA_MCP" Default="1" Mode="" Description="Enable Exa MCP integration with 1 or disable it with 0." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Storage Adapter" Target="MEDIA_TRACK_STORAGE_ADAPTER" Default="115" Mode="" Description="Default adapter for cloud storage." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Agent Adapter" Target="MEDIA_TRACK_AGENT_ADAPTER" Default="vercel-ai" Mode="" Description="Adapter for the media assistant." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Demo Data" Target="MEDIA_TRACK_DEMO_SEED" Default="0" Mode="" Description="Keep 0 to start without demo data." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Data Directory" Target="MEDIA_TRACK_DATA_DIR" Default="/app/data" Mode="" Description="Container path for persistent files. Keep this aligned with the App Data mount." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Remote Access" Target="MEDIA_TRACK_REMOTE_ACCESS" Default="0" Mode="" Description="Keep 0 to disable built-in remote access." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Tailnet" Target="MEDIA_TRACK_TAILNET" Default="0" Mode="" Description="Keep 0 to disable the built-in tailnet connection." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CommunityApplications>
+  <Profile>fancydirty maintains the official Unraid templates for Mediary Scout (巡影) and handles support through GitHub Issues.</Profile>
+  <WebPage>https://mediaryscout.app/</WebPage>
+  <Forum>https://github.com/fancydirty/mediary-scout/issues</Forum>
+  <Icon>https://raw.githubusercontent.com/fancydirty/mediary-scout/main/apps/desktop/build/icon.png</Icon>
+</CommunityApplications>
